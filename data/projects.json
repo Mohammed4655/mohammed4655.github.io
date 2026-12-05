@@ -1,1 +1,156 @@
-[]
+[
+    {
+        "title": "Retail Sales & Business Performance Analysis",
+        "category": "analytics",
+        "layout": "case-study",
+        "status": "Completed",
+        "subtitle": "Independent BI Project · AdventureWorksDW2022",
+        "description": "An end-to-end business intelligence project designed to evaluate online retail performance, identify revenue drivers, assess profitability, and uncover customer and geographic insights to support data-driven decision-making.",
+        "metricsTitle": "Business Overview",
+        "metrics": [
+            {
+                "label": "Total Revenue",
+                "value": "$29.36M"
+            },
+            {
+                "label": "Gross Profit",
+                "value": "$12.08M"
+            },
+            {
+                "label": "Total Orders",
+                "value": "27,659"
+            },
+            {
+                "label": "Gross Profit Margin",
+                "value": "41.15%"
+            }
+        ],
+        "evaluationNote": "Business indicators calculated from the AdventureWorksDW2022 sample dataset.",
+        "workflow": [
+            {
+                "title": "Data Exploration & Quality",
+                "description": "Database profiling, missing value assessment, duplicate checks, and data cleaning using SQL Server."
+            },
+            {
+                "title": "SQL Business Analysis",
+                "description": "Exploratory analysis of revenue, profitability, product performance, customer behavior, and geographic markets."
+            },
+            {
+                "title": "Data Modeling & DAX",
+                "description": "Data relationships, analytical measures, calculated KPIs, and time intelligence."
+            },
+            {
+                "title": "Interactive BI Reporting",
+                "description": "Development of a four-page interactive Power BI dashboard with business insights and dynamic filters."
+            }
+        ],
+        "findings": [
+            {
+                "value": "$29.36M",
+                "title": "Revenue Performance",
+                "description": "Total online sales revenue across the analyzed period."
+            },
+            {
+                "value": "41.15%",
+                "title": "Gross Profitability",
+                "description": "Overall gross profit margin across online retail operations."
+            },
+            {
+                "value": "18,484",
+                "title": "Purchasing Customers",
+                "description": "Distinct customers who made purchases during the analyzed period."
+            }
+        ],
+        "gallery": [
+            {
+                "title": "Executive Overview",
+                "description": "Revenue, profitability, sales trends, and executive KPIs.",
+                "image": "https://raw.githubusercontent.com/Mohammed4655/Retail-Sales-Business-Performance-Analysis/main/Screenshots/01_Executive_Overview.png"
+            },
+            {
+                "title": "Product Performance",
+                "description": "Product categories, revenue contribution, and profitability.",
+                "image": "https://raw.githubusercontent.com/Mohammed4655/Retail-Sales-Business-Performance-Analysis/main/Screenshots/02_Product_Performance.png"
+            },
+            {
+                "title": "Customer Analysis",
+                "description": "Customer segmentation, purchasing behavior, and repeat customers.",
+                "image": "https://raw.githubusercontent.com/Mohammed4655/Retail-Sales-Business-Performance-Analysis/main/Screenshots/03_Customer_Analysis.png"
+            },
+            {
+                "title": "Geographic Sales Analysis",
+                "description": "Market performance and geographic revenue distribution.",
+                "image": "https://raw.githubusercontent.com/Mohammed4655/Retail-Sales-Business-Performance-Analysis/main/Screenshots/04_Geographic_Sales_Analysis.png"
+            }
+        ],
+        "technologies": [
+            "SQL Server",
+            "SSMS",
+            "Power BI",
+            "DAX",
+            "Power Query",
+            "Data Modeling"
+        ],
+        "details": "https://github.com/Mohammed4655/Retail-Sales-Business-Performance-Analysis",
+        "report": "https://github.com/Mohammed4655/Retail-Sales-Business-Performance-Analysis/blob/main/Documentation/Final_Project_Report.pdf"
+    },
+    {
+        "title": "IoTGuard — Intelligent IoT Intrusion Detection System",
+        "category": "ai",
+        "layout": "case-study",
+        "status": "Completed",
+        "subtitle": "Graduation Project · University of Jeddah",
+        "description": "A collaborative hybrid intrusion detection system combining supervised machine learning and unsupervised deep learning to identify known cyberattacks and anomalous IoT network behavior.",
+        "metricsTitle": "Model Performance",
+        "metrics": [
+            {
+                "label": "Test Accuracy",
+                "value": "97.16%"
+            },
+            {
+                "label": "Attack Precision",
+                "value": "98.96%"
+            },
+            {
+                "label": "Attack F1-Score",
+                "value": "97.30%"
+            },
+            {
+                "label": "ROC-AUC",
+                "value": "0.9942"
+            }
+        ],
+        "evaluationNote": "Original VAE evaluation on 62,251 test samples.",
+        "contribution": "Responsible for developing and evaluating the Variational Autoencoder (VAE) component, which learns normal network traffic patterns and identifies anomalous behavior using reconstruction error.",
+        "workflowTitle": "Development Workflow",
+        "workflow": [
+            {
+                "title": "Data Preprocessing & Feature Engineering",
+                "description": "Prepared network traffic data and engineered features for anomaly detection."
+            },
+            {
+                "title": "VAE Architecture & Development",
+                "description": "Developed a Variational Autoencoder using PyTorch to learn normal IoT network traffic patterns."
+            },
+            {
+                "title": "Model Training & Validation",
+                "description": "Trained and validated the VAE model for reconstruction-based anomaly detection."
+            },
+            {
+                "title": "Anomaly Detection & Evaluation",
+                "description": "Selected an anomaly detection threshold and evaluated model performance using classification metrics and ROC-AUC."
+            }
+        ],
+        "technologies": [
+            "Python",
+            "PyTorch",
+            "Pandas",
+            "NumPy",
+            "Scikit-learn",
+            "VAE",
+            "Jupyter"
+        ],
+        "resourceLabel": "Explore VAE Project ↗",
+        "github": "https://github.com/Mohammed4655/IoTGuard-VAE"
+    }
+]

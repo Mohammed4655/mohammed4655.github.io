@@ -39,7 +39,6 @@ document.getElementById("current-year").textContent =
     new Date().getFullYear();
 
 
-
 // =======================================
 // 3. Load Technical Skills
 // =======================================
@@ -90,14 +89,6 @@ async function loadSkills() {
 loadSkills();
 
 
-
-
-
-
-
-
-
-
 // =======================================
 // 4. Projects Management
 // =======================================
@@ -105,9 +96,14 @@ loadSkills();
 let projects = [];
 let activeCategory = "all";
 
-const projectsContainer = document.getElementById("projects-container");
-const emptyProjects = document.getElementById("empty-projects");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const projectsContainer =
+    document.getElementById("projects-container");
+
+const emptyProjects =
+    document.getElementById("empty-projects");
+
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
 
 const categoryNames = {
     analytics: "Data Analytics & BI",
@@ -118,7 +114,9 @@ const categoryNames = {
 // Load projects from JSON
 
 async function loadProjects() {
+
     try {
+
         const response = await fetch("data/projects.json");
 
         if (!response.ok) {
@@ -130,9 +128,11 @@ async function loadProjects() {
         renderProjects();
 
     } catch (error) {
+
         console.error("Error loading projects:", error);
 
         emptyProjects.hidden = false;
+
         emptyProjects.querySelector("h3").textContent =
             "Unable to load projects";
 
@@ -155,7 +155,9 @@ function renderProjects() {
         );
 
     emptyProjects.hidden = filteredProjects.length > 0;
-    projectsContainer.hidden = filteredProjects.length === 0;
+
+    projectsContainer.hidden =
+        filteredProjects.length === 0;
 
     emptyProjects.querySelector("h3").textContent =
         "Projects Coming Soon";
@@ -165,12 +167,23 @@ function renderProjects() {
 
     filteredProjects.forEach(project => {
 
+    if (project.layout === "case-study") {
+
+        projectsContainer.appendChild(
+            createCaseStudy(project)
+        );
+
+        return;
+    }
+
         const card = document.createElement("article");
         card.className = "project-card";
+
 
         // Project image
 
         if (project.image) {
+
             const image = document.createElement("img");
 
             image.src = project.image;
@@ -180,27 +193,35 @@ function renderProjects() {
             card.appendChild(image);
         }
 
+
         // Project category
 
         const category = document.createElement("span");
 
         category.className = "section-label";
+
         category.textContent =
             categoryNames[project.category] || project.category;
+
 
         // Project title
 
         const title = document.createElement("h3");
+
         title.textContent = project.title;
+
 
         // Project description
 
         const description = document.createElement("p");
+
         description.textContent = project.description;
+
 
         // Project technologies
 
         const tags = document.createElement("div");
+
         tags.className = "tags";
 
         (project.technologies || []).forEach(technology => {
@@ -213,22 +234,39 @@ function renderProjects() {
             tags.appendChild(tag);
         });
 
+
         // Project links
 
         const links = document.createElement("div");
+
         links.className = "project-links";
 
         const availableLinks = [
-            { label: "View Project", url: project.details },
-            { label: "GitHub", url: project.github },
-            { label: "Live Demo", url: project.demo }
+
+            {
+                label: "View Project",
+                url: project.details
+            },
+
+            {
+                label: "GitHub",
+                url: project.github
+            },
+
+            {
+                label: "Live Demo",
+                url: project.demo
+            }
         ];
 
         availableLinks.forEach(item => {
 
             if (!item.url) return;
 
-            const url = new URL(item.url, window.location.href);
+            const url = new URL(
+                item.url,
+                window.location.href
+            );
 
             if (!["http:", "https:"].includes(url.protocol)) {
                 return;
@@ -245,7 +283,208 @@ function renderProjects() {
             links.appendChild(link);
         });
 
-        card.append(category, title, description, tags, links);
+
+        // Project heading
+
+        card.append(category, title);
+
+
+        // Project subtitle
+
+        if (project.subtitle) {
+
+            const subtitle = document.createElement("p");
+
+            subtitle.className = "project-subtitle";
+            subtitle.textContent = project.subtitle;
+
+            subtitle.style.cssText =
+                "font-size:.82rem;opacity:.78;margin:0;";
+
+            card.appendChild(subtitle);
+        }
+
+        card.appendChild(description);
+
+
+        // =======================================
+        // Personal Contribution
+        // =======================================
+
+        if (project.contribution) {
+
+            const contribution =
+                document.createElement("div");
+
+            contribution.className = "project-contribution";
+
+            contribution.style.cssText =
+                "border-top:1px solid rgba(128,128,128,.25);" +
+                "padding-top:14px;" +
+                "margin-top:8px;";
+
+            const heading = document.createElement("h4");
+
+            heading.textContent = "My Contribution";
+
+            heading.style.cssText =
+                "font-size:.95rem;" +
+                "margin:0 0 8px;" +
+                "font-weight:600;";
+
+            const summary = document.createElement("p");
+
+            summary.textContent = project.contribution;
+
+            contribution.append(heading, summary);
+
+
+            // Contribution highlights
+
+            if (
+                Array.isArray(project.highlights) &&
+                project.highlights.length
+            ) {
+
+                const list = document.createElement("ul");
+
+                list.style.cssText =
+                    "list-style:disc;" +
+                    "padding-left:1.2rem;" +
+                    "display:grid;" +
+                    "gap:6px;" +
+                    "margin:8px 0 0;" +
+                    "font-size:.88rem;";
+
+                project.highlights.forEach(highlight => {
+
+                    const item = document.createElement("li");
+
+                    item.textContent = highlight;
+
+                    list.appendChild(item);
+                });
+
+                contribution.appendChild(list);
+            }
+
+            card.appendChild(contribution);
+        }
+
+
+        // =======================================
+        // Model Performance
+        // =======================================
+
+        if (
+            Array.isArray(project.metrics) &&
+            project.metrics.length
+        ) {
+
+            const performance =
+                document.createElement("div");
+
+            performance.className = "project-performance";
+
+            performance.style.cssText =
+                "border-top:1px solid rgba(128,128,128,.25);" +
+                "padding-top:14px;" +
+                "margin-top:8px;" +
+                "min-width:0;";
+
+            const heading = document.createElement("h4");
+
+            heading.textContent = "Model Performance";
+
+            heading.style.cssText =
+                "font-size:.95rem;" +
+                "margin:0 0 12px;" +
+                "font-weight:600;";
+
+
+            // Metrics grid
+
+            const grid = document.createElement("div");
+
+            grid.className = "project-metrics";
+
+            grid.style.cssText =
+                "display:grid;" +
+                "grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));" +
+                "gap:10px;";
+
+            project.metrics.forEach(metric => {
+
+                const tile = document.createElement("div");
+
+                tile.style.cssText =
+                    "border:1px solid rgba(128,128,128,.25);" +
+                    "background:rgba(128,128,128,.06);" +
+                    "border-radius:10px;" +
+                    "padding:12px;" +
+                    "min-width:0;";
+
+
+                // Metric value
+
+                const value =
+                    document.createElement("strong");
+
+                value.textContent = metric.value;
+
+                value.style.cssText =
+                    "display:block;" +
+                    "font-size:1.2rem;" +
+                    "font-weight:700;" +
+                    "line-height:1.3;" +
+                    "font-variant-numeric:tabular-nums;";
+
+
+                // Metric label
+
+                const label =
+                    document.createElement("span");
+
+                label.textContent = metric.label;
+
+                label.style.cssText =
+                    "display:block;" +
+                    "font-size:.75rem;" +
+                    "line-height:1.35;" +
+                    "opacity:.82;" +
+                    "margin-top:4px;";
+
+                tile.append(value, label);
+
+                grid.appendChild(tile);
+            });
+
+            performance.append(heading, grid);
+
+
+            // Evaluation note
+
+            if (project.evaluationNote) {
+
+                const note = document.createElement("p");
+
+                note.textContent = project.evaluationNote;
+
+                note.style.cssText =
+                    "font-size:.76rem;" +
+                    "opacity:.78;" +
+                    "margin:10px 0 0;";
+
+                performance.appendChild(note);
+            }
+
+            card.appendChild(performance);
+        }
+
+
+        // Technologies and action buttons
+
+        card.append(tags, links);
 
         projectsContainer.appendChild(card);
     });
@@ -264,12 +503,21 @@ filterButtons.forEach(button => {
     button.addEventListener("click", () => {
 
         filterButtons.forEach(btn => {
+
             btn.classList.remove("active");
-            btn.setAttribute("aria-pressed", "false");
+
+            btn.setAttribute(
+                "aria-pressed",
+                "false"
+            );
         });
 
         button.classList.add("active");
-        button.setAttribute("aria-pressed", "true");
+
+        button.setAttribute(
+            "aria-pressed",
+            "true"
+        );
 
         activeCategory = button.dataset.category;
 
@@ -283,23 +531,16 @@ filterButtons.forEach(button => {
 loadProjects();
 
 
-
-
-
-
-
-
-
-
-
-
 // =======================================
 // 5. Personal Profile Management
 // =======================================
 
 async function loadProfile() {
+
     try {
-        const response = await fetch("data/profile.json");
+
+        const response =
+            await fetch("data/profile.json");
 
         if (!response.ok) {
             throw new Error("Failed to load profile");
@@ -312,6 +553,7 @@ async function loadProfile() {
         renderContact(profile.links);
 
     } catch (error) {
+
         console.error("Error loading profile:", error);
 
         document.getElementById("about-content").textContent =
@@ -326,24 +568,30 @@ async function loadProfile() {
 
 function renderAbout(profile) {
 
-    const container = document.getElementById("about-content");
+    const container =
+        document.getElementById("about-content");
+
     container.replaceChildren();
 
     const about = document.createElement("p");
+
     about.className = "about-description";
     about.textContent = profile.about;
 
     const grid = document.createElement("div");
+
     grid.className = "about-grid";
 
     const education = profile.education;
 
     const items = [
+
         {
             value: education.gpa,
             title: "Academic GPA",
             description: education.honors
         },
+
         {
             value: "B.Sc.",
             title: "Data Science",
@@ -354,16 +602,20 @@ function renderAbout(profile) {
     items.forEach(item => {
 
         const card = document.createElement("div");
+
         card.className = "card";
 
         const value = document.createElement("div");
+
         value.className = "stat-value";
         value.textContent = item.value;
 
         const title = document.createElement("h3");
+
         title.textContent = item.title;
 
         const description = document.createElement("p");
+
         description.textContent = item.description;
 
         card.append(value, title, description);
@@ -387,7 +639,9 @@ function renderExperience(profile) {
     container.replaceChildren();
 
     const items = [
+
         ...(profile.experience || []),
+
         {
             title: profile.education.degree,
             organization: profile.education.university,
@@ -399,20 +653,25 @@ function renderExperience(profile) {
     items.forEach(item => {
 
         const timeline = document.createElement("article");
+
         timeline.className = "timeline-item";
 
         const date = document.createElement("span");
+
         date.className = "date";
         date.textContent = item.date;
 
         const title = document.createElement("h3");
+
         title.textContent = item.title;
 
         const organization = document.createElement("div");
+
         organization.className = "organization";
         organization.textContent = item.organization;
 
         const description = document.createElement("p");
+
         description.textContent = item.description;
 
         timeline.append(
@@ -427,15 +686,17 @@ function renderExperience(profile) {
 }
 
 
-
 // =======================================
 // 8. Contact & CV Links
 // =======================================
 
 function renderContact(links) {
 
-    const container = document.getElementById("contact-links");
+    const container =
+        document.getElementById("contact-links");
+
     container.replaceChildren();
+
 
     // Social Icons
 
@@ -476,35 +737,47 @@ function renderContact(links) {
     if (links.email) {
 
         const emailBox = document.createElement("div");
+
         emailBox.className = "email-box";
 
         const emailIcon = document.createElement("span");
+
         emailIcon.className = "contact-icon";
         emailIcon.innerHTML = icons.email;
 
         const emailAddress = document.createElement("span");
+
         emailAddress.className = "email-address";
         emailAddress.textContent = links.email;
 
         const copyButton = document.createElement("button");
+
         copyButton.className = "copy-email-btn";
         copyButton.innerHTML = icons.copy + " Copy";
 
         const status = document.createElement("span");
+
         status.className = "copy-status";
         status.setAttribute("role", "status");
 
         copyButton.addEventListener("click", async () => {
 
             try {
+
                 await navigator.clipboard.writeText(links.email);
 
                 copyButton.textContent = "✓ Copied!";
-                status.textContent = "Email copied successfully.";
+
+                status.textContent =
+                    "Email copied successfully.";
 
                 setTimeout(() => {
-                    copyButton.innerHTML = icons.copy + " Copy";
+
+                    copyButton.innerHTML =
+                        icons.copy + " Copy";
+
                     status.textContent = "";
+
                 }, 2500);
 
             } catch (error) {
@@ -527,6 +800,7 @@ function renderContact(links) {
     // Contact Buttons
 
     const buttons = document.createElement("div");
+
     buttons.className = "contact-buttons";
 
     const contactItems = [
@@ -545,9 +819,11 @@ function renderContact(links) {
 
         {
             title: "Email",
+
             url: links.email
                 ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(links.email)}`
                 : "",
+
             icon: icons.email
         },
 
@@ -572,10 +848,12 @@ function renderContact(links) {
             : "btn secondary contact-btn";
 
         const icon = document.createElement("span");
+
         icon.className = "contact-icon";
         icon.innerHTML = item.icon;
 
         const text = document.createElement("span");
+
         text.textContent = item.title;
 
         link.append(icon, text);
@@ -608,7 +886,10 @@ function renderContact(links) {
             const cvButton = document.createElement("a");
 
             cvButton.id = "hero-cv";
-            cvButton.className = "btn secondary contact-btn";
+
+            cvButton.className =
+                "btn secondary contact-btn";
+
             cvButton.href = links.cv;
 
             cvButton.innerHTML =
@@ -620,7 +901,6 @@ function renderContact(links) {
         }
     }
 }
-
 
 
 // =======================================
@@ -648,31 +928,49 @@ async function loadCertifications() {
         certifications.forEach(certification => {
 
             const card = document.createElement("article");
+
             card.className = "certification-card";
 
             const label = document.createElement("span");
+
             label.className = "section-label";
-            label.textContent = "PROFESSIONAL CERTIFICATION";
+
+            label.textContent =
+                "PROFESSIONAL CERTIFICATION";
 
             const title = document.createElement("h3");
+
             title.textContent = certification.title;
 
             const level = document.createElement("p");
+
             level.className = "certification-level";
-            level.textContent = certification.level || "";
+
+            level.textContent =
+                certification.level || "";
 
             const issuer = document.createElement("p");
+
             issuer.textContent = certification.issuer;
 
             const date = document.createElement("p");
+
             date.textContent = certification.date;
 
-            card.append(label, title, level, issuer, date);
+            card.append(
+                label,
+                title,
+                level,
+                issuer,
+                date
+            );
 
             if (certification.score) {
 
                 const score = document.createElement("div");
+
                 score.className = "stat-value";
+
                 score.textContent = certification.score;
 
                 card.appendChild(score);
@@ -694,7 +992,9 @@ async function loadCertifications() {
                 const link = document.createElement("a");
 
                 link.href = certification.credentialUrl;
+
                 link.textContent = "View Credential";
+
                 link.className = "btn secondary";
                 link.target = "_blank";
                 link.rel = "noopener noreferrer";
@@ -707,7 +1007,10 @@ async function loadCertifications() {
 
     } catch (error) {
 
-        console.error("Error loading certifications:", error);
+        console.error(
+            "Error loading certifications:",
+            error
+        );
 
         container.textContent =
             "Unable to load certifications.";
@@ -721,3 +1024,736 @@ async function loadCertifications() {
 
 loadProfile();
 loadCertifications();
+
+// =======================================
+// 11. Professional BI Case Study
+// =======================================
+
+function createProjectElement(tag, className, content) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+        element.className = className;
+    }
+
+    if (content !== undefined) {
+        element.textContent = content;
+    }
+
+    return element;
+}
+
+
+// =======================================
+// Case Study Section
+// =======================================
+
+function createCaseSection(title) {
+
+    const section = createProjectElement(
+        "section",
+        "case-section"
+    );
+
+    const heading = createProjectElement(
+        "h4",
+        "case-section-title",
+        title
+    );
+
+    section.appendChild(heading);
+
+    return section;
+}
+
+
+// =======================================
+// Create Professional Project Card
+// =======================================
+
+function createCaseStudy(project) {
+
+    const card = createProjectElement(
+        "article",
+        "project-card case-study-card"
+    );
+
+
+    // ===================================
+    // Project Header
+    // ===================================
+
+    const header = createProjectElement(
+        "div",
+        "case-header"
+    );
+
+    const category = createProjectElement(
+        "span",
+        "case-category",
+        categoryNames[project.category] ||
+        project.category
+    );
+
+    header.appendChild(category);
+
+    if (project.status) {
+
+        const status = createProjectElement(
+            "span",
+            "case-status",
+            project.status
+        );
+
+        header.appendChild(status);
+    }
+
+    const title = createProjectElement(
+        "h3",
+        "case-title",
+        project.title
+    );
+
+    const subtitle = createProjectElement(
+        "p",
+        "case-subtitle",
+        project.subtitle || ""
+    );
+
+    const description = createProjectElement(
+        "p",
+        "case-description",
+        project.description
+    );
+
+    card.append(
+        header,
+        title,
+        subtitle,
+        description
+    );
+
+
+    // ===================================
+    // Business Overview
+    // ===================================
+
+    if (project.metrics?.length) {
+
+        const section = createCaseSection(
+            project.metricsTitle || "Business Overview"
+        );
+
+        const grid = createProjectElement(
+            "div",
+            "case-metrics"
+        );
+
+        project.metrics.forEach(metric => {
+
+            const tile = createProjectElement(
+                "div",
+                "case-metric"
+            );
+
+            const value = createProjectElement(
+                "strong",
+                "case-metric-value",
+                metric.value
+            );
+
+            const label = createProjectElement(
+                "span",
+                "case-metric-label",
+                metric.label
+            );
+
+            tile.append(value, label);
+
+            grid.appendChild(tile);
+        });
+
+        section.appendChild(grid);
+
+        if (project.evaluationNote) {
+
+            const note = createProjectElement(
+                "p",
+                "case-note",
+                project.evaluationNote
+            );
+
+            section.appendChild(note);
+        }
+
+        card.appendChild(section);
+    }
+
+    // ===================================
+    // Personal Contribution
+    // ===================================
+
+    if (project.contribution) {
+
+        const section = createCaseSection(
+            "My Contribution"
+        );
+
+        const contribution = createProjectElement(
+            "p",
+            "case-contribution",
+            project.contribution
+        );
+
+        section.appendChild(contribution);
+
+        card.appendChild(section);
+    }
+    // ===================================
+    // Project Workflow
+    // ===================================
+
+    if (project.workflow?.length) {
+
+        const section = createCaseSection(
+    project.workflowTitle || "Project Workflow"
+);
+
+        const timeline = createProjectElement(
+            "div",
+            "case-workflow"
+        );
+
+        project.workflow.forEach((step, index) => {
+
+            const item = createProjectElement(
+                "div",
+                "workflow-item"
+            );
+
+            const number = createProjectElement(
+                "span",
+                "workflow-number",
+                String(index + 1).padStart(2, "0")
+            );
+
+            const content = createProjectElement(
+                "div",
+                "workflow-content"
+            );
+
+            const heading = createProjectElement(
+                "h5",
+                "",
+                step.title
+            );
+
+            const description = createProjectElement(
+                "p",
+                "",
+                step.description
+            );
+
+            content.append(
+                heading,
+                description
+            );
+
+            item.append(
+                number,
+                content
+            );
+
+            timeline.appendChild(item);
+        });
+
+        section.appendChild(timeline);
+
+        card.appendChild(section);
+    }
+
+
+    // ===================================
+    // Key Business Findings
+    // ===================================
+
+    if (project.findings?.length) {
+
+        const section = createCaseSection(
+            "Key Business Findings"
+        );
+
+        const findings = createProjectElement(
+            "div",
+            "case-findings"
+        );
+
+        project.findings.forEach(finding => {
+
+            const item = createProjectElement(
+                "div",
+                "finding-item"
+            );
+
+            const value = createProjectElement(
+                "strong",
+                "finding-value",
+                finding.value
+            );
+
+            const content = createProjectElement(
+                "div",
+                "finding-content"
+            );
+
+            const heading = createProjectElement(
+                "h5",
+                "",
+                finding.title
+            );
+
+            const description = createProjectElement(
+                "p",
+                "",
+                finding.description
+            );
+
+            content.append(
+                heading,
+                description
+            );
+
+            item.append(
+                value,
+                content
+            );
+
+            findings.appendChild(item);
+        });
+
+        section.appendChild(findings);
+
+        card.appendChild(section);
+    }
+
+
+    // ===================================
+    // Interactive Dashboard Gallery
+    // ===================================
+
+    if (project.gallery?.length) {
+
+        const section = createCaseSection(
+            "Interactive Dashboard Gallery"
+        );
+
+        const intro = createProjectElement(
+            "p",
+            "case-gallery-intro",
+            "Explore the four Power BI report pages. Click any preview to enlarge."
+        );
+
+        const gallery = createProjectElement(
+            "div",
+            "case-gallery"
+        );
+
+        project.gallery.forEach((dashboard, index) => {
+
+            const item = createProjectElement(
+                "button",
+                "dashboard-preview"
+            );
+
+            item.type = "button";
+
+            item.setAttribute(
+                "aria-label",
+                "Enlarge " + dashboard.title
+            );
+
+            const imageWrapper = createProjectElement(
+                "div",
+                "dashboard-image-wrapper"
+            );
+
+            const image = document.createElement("img");
+
+            image.src = dashboard.image;
+            image.alt = dashboard.title;
+            image.loading = "lazy";
+
+            const zoom = createProjectElement(
+                "span",
+                "dashboard-zoom",
+                "⤢"
+            );
+
+            zoom.setAttribute("aria-hidden", "true");
+
+            imageWrapper.append(
+                image,
+                zoom
+            );
+
+            const content = createProjectElement(
+                "div",
+                "dashboard-preview-content"
+            );
+
+            const number = createProjectElement(
+                "span",
+                "dashboard-page-number",
+                "PAGE " + String(index + 1).padStart(2, "0")
+            );
+
+            const heading = createProjectElement(
+                "h5",
+                "",
+                dashboard.title
+            );
+
+            const description = createProjectElement(
+                "p",
+                "",
+                dashboard.description
+            );
+
+            content.append(
+                number,
+                heading,
+                description
+            );
+
+            item.append(
+                imageWrapper,
+                content
+            );
+
+            item.addEventListener("click", () => {
+
+                openDashboardViewer(
+                    project.gallery,
+                    index
+                );
+            });
+
+            gallery.appendChild(item);
+        });
+
+        section.append(
+            intro,
+            gallery
+        );
+
+        card.appendChild(section);
+    }
+
+
+    // ===================================
+    // Technology Stack
+    // ===================================
+
+    if (project.technologies?.length) {
+
+        const section = createCaseSection(
+            "Technology Stack"
+        );
+
+        const tags = createProjectElement(
+            "div",
+            "tags case-tags"
+        );
+
+        project.technologies.forEach(technology => {
+
+            const tag = createProjectElement(
+                "span",
+                "tag",
+                technology
+            );
+
+            tags.appendChild(tag);
+        });
+
+        section.appendChild(tags);
+
+        card.appendChild(section);
+    }
+
+
+    // ===================================
+    // Project Resources
+    // ===================================
+
+    const resources = createCaseSection(
+        "Project Resources"
+    );
+
+    const actions = createProjectElement(
+        "div",
+        "case-actions"
+    );
+
+    const resourceLinks = [
+    {
+        title: project.resourceLabel || "Explore Full Project ↗",
+        url: project.details || project.github,
+        className: "btn primary"
+    },
+    {
+        title: "View Project Report ↗",
+        url: project.report,
+        className: "btn secondary"
+    }
+];
+
+    resourceLinks.forEach(resource => {
+
+        if (!resource.url) return;
+
+        const link = createProjectElement(
+            "a",
+            resource.className,
+            resource.title
+        );
+
+        link.href = resource.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        actions.appendChild(link);
+    });
+
+    resources.appendChild(actions);
+
+    card.appendChild(resources);
+
+    return card;
+}
+
+
+// =======================================
+// 12. Dashboard Image Viewer
+// =======================================
+
+function openDashboardViewer(gallery, startIndex) {
+
+    let currentIndex = startIndex;
+
+    const previousFocus = document.activeElement;
+
+    const previousOverflow = document.body.style.overflow;
+
+    const viewer = createProjectElement(
+        "dialog",
+        "dashboard-viewer"
+    );
+
+    viewer.setAttribute(
+        "aria-label",
+        "Dashboard image viewer"
+    );
+
+    const panel = createProjectElement(
+        "div",
+        "viewer-panel"
+    );
+
+
+    // Viewer Header
+
+    const header = createProjectElement(
+        "div",
+        "viewer-header"
+    );
+
+    const title = createProjectElement(
+        "h3",
+        "viewer-title"
+    );
+
+    const close = createProjectElement(
+        "button",
+        "viewer-close",
+        "×"
+    );
+
+    close.type = "button";
+
+    close.setAttribute(
+        "aria-label",
+        "Close dashboard viewer"
+    );
+
+    header.append(
+        title,
+        close
+    );
+
+
+    // Dashboard Image
+
+    const image = document.createElement("img");
+
+    image.className = "viewer-image";
+
+
+    // Dashboard Description
+
+    const description = createProjectElement(
+        "p",
+        "viewer-description"
+    );
+
+
+    // Navigation
+
+    const navigation = createProjectElement(
+        "div",
+        "viewer-navigation"
+    );
+
+    const previous = createProjectElement(
+        "button",
+        "btn secondary",
+        "← Previous"
+    );
+
+    const counter = createProjectElement(
+        "span",
+        "viewer-counter"
+    );
+
+    const next = createProjectElement(
+        "button",
+        "btn secondary",
+        "Next →"
+    );
+
+    previous.type = "button";
+    next.type = "button";
+
+    navigation.append(
+        previous,
+        counter,
+        next
+    );
+
+    panel.append(
+        header,
+        image,
+        description,
+        navigation
+    );
+
+    viewer.appendChild(panel);
+
+    document.body.appendChild(viewer);
+
+
+    // Update Dashboard
+
+    function updateViewer() {
+
+        const dashboard = gallery[currentIndex];
+
+        title.textContent = dashboard.title;
+
+        image.src = dashboard.image;
+
+        image.alt = dashboard.title;
+
+        description.textContent =
+            dashboard.description || "";
+
+        counter.textContent =
+            `${currentIndex + 1} / ${gallery.length}`;
+    }
+
+
+    // Previous Dashboard
+
+    previous.addEventListener("click", () => {
+
+        currentIndex =
+            (currentIndex - 1 + gallery.length) %
+            gallery.length;
+
+        updateViewer();
+    });
+
+
+    // Next Dashboard
+
+    next.addEventListener("click", () => {
+
+        currentIndex =
+            (currentIndex + 1) % gallery.length;
+
+        updateViewer();
+    });
+
+
+    // Close Viewer
+
+    close.addEventListener("click", () => {
+
+        viewer.close();
+    });
+
+
+    // Close When Clicking Outside
+
+    viewer.addEventListener("click", event => {
+
+        if (event.target === viewer) {
+            viewer.close();
+        }
+    });
+
+
+    // Keyboard Navigation
+
+    viewer.addEventListener("keydown", event => {
+
+        if (event.key === "ArrowLeft") {
+
+            event.preventDefault();
+
+            previous.click();
+        }
+
+        if (event.key === "ArrowRight") {
+
+            event.preventDefault();
+
+            next.click();
+        }
+    });
+
+
+    // Restore Page After Closing
+
+    viewer.addEventListener("close", () => {
+
+        viewer.remove();
+
+        document.body.style.overflow =
+            previousOverflow;
+
+        previousFocus?.focus();
+    });
+
+
+    // Initialize Viewer
+
+    updateViewer();
+
+    viewer.showModal();
+
+    document.body.style.overflow = "hidden";
+
+    close.focus();
+}

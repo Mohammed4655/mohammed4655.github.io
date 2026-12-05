@@ -788,3 +788,676 @@ h1, h2, h3 {
         font-size: 12px;
     }
 }
+
+
+
+
+/* =======================================
+   17. Professional BI Case Study
+======================================= */
+
+.case-study-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 26px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.case-study-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #60a5fa,
+        transparent
+    );
+}
+
+.case-study-card:hover {
+    transform: none;
+    border-color: var(--accent);
+}
+
+
+/* =======================================
+   Project Header
+======================================= */
+
+.case-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.case-category {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.case-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.case-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.case-study-card .case-title {
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.case-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: -8px;
+}
+
+.case-description {
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+
+/* =======================================
+   Case Study Sections
+======================================= */
+
+.case-section {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+}
+
+.case-section-title {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+
+/* =======================================
+   Business Metrics
+======================================= */
+
+.case-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.case-metric {
+    position: relative;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: linear-gradient(
+        135deg,
+        rgba(96, 165, 250, 0.07),
+        transparent
+    );
+    transition: var(--transition);
+}
+
+.case-metric:hover {
+    border-color: var(--accent);
+}
+
+.case-metric-value {
+    display: block;
+    font-size: clamp(21px, 2.5vw, 28px);
+    line-height: 1.3;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.case-metric-label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+.case-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+
+/* =======================================
+   Project Workflow
+======================================= */
+
+.case-workflow {
+    display: flex;
+    flex-direction: column;
+}
+
+.workflow-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 14px;
+    padding-bottom: 20px;
+}
+
+.workflow-item:last-child {
+    padding-bottom: 0;
+}
+
+.workflow-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 36px;
+    bottom: 0;
+    left: 17px;
+    width: 1px;
+    background: var(--border);
+}
+
+.workflow-number {
+    position: relative;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(96, 165, 250, 0.10);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.workflow-content h5 {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 4px;
+}
+
+.workflow-content p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =======================================
+   Key Business Findings
+======================================= */
+
+.case-findings {
+    display: grid;
+    gap: 10px;
+}
+
+.finding-item {
+    display: grid;
+    grid-template-columns: minmax(85px, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: rgba(96, 165, 250, 0.035);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+}
+
+.finding-value {
+    color: var(--accent);
+    font-size: 19px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.finding-content h5 {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 4px;
+}
+
+.finding-content p {
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+
+/* =======================================
+   Dashboard Gallery
+======================================= */
+
+.case-gallery-intro {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.case-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dashboard-preview {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    width: 100%;
+    text-align: left;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.dashboard-preview:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    background: #e8edf3;
+}
+
+.case-study-card .dashboard-preview img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 0;
+    transition: transform 0.35s ease;
+}
+
+.dashboard-preview:hover img {
+    transform: scale(1.035);
+}
+
+.dashboard-zoom {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: #ffffff;
+    background: rgba(8, 14, 25, 0.8);
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+.dashboard-preview-content {
+    padding: 12px;
+}
+
+.dashboard-page-number {
+    display: block;
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 5px;
+}
+
+.dashboard-preview-content h5 {
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.4;
+    margin-bottom: 5px;
+}
+
+.dashboard-preview-content p {
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =======================================
+   Technologies
+======================================= */
+
+.case-tags {
+    margin-top: 0;
+}
+
+.case-tags .tag {
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+
+/* =======================================
+   Project Resources
+======================================= */
+
+.case-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.case-actions .btn {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =======================================
+   18. Dashboard Image Viewer
+======================================= */
+
+.dashboard-viewer {
+    position: fixed;
+    inset: 0;
+    width: min(94vw, 1400px);
+    max-width: 94vw;
+    max-height: 94vh;
+    margin: auto;
+    padding: 0;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: auto;
+    box-shadow: 0 25px 100px rgba(0, 0, 0, 0.5);
+}
+
+.dashboard-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+.viewer-panel {
+    padding: 20px;
+}
+
+.viewer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.viewer-title {
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.viewer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 26px;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.viewer-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.viewer-image {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    background: #e8edf3;
+    border-radius: 8px;
+}
+
+.viewer-description {
+    text-align: center;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.viewer-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.viewer-counter {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.viewer-navigation .btn {
+    padding: 9px 16px;
+    font-size: 12px;
+}
+
+
+/* =======================================
+   19. Light Mode Improvements
+======================================= */
+
+body.light-mode .case-status {
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+body.light-mode .case-metric {
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #ffffff
+    );
+}
+
+body.light-mode .workflow-number {
+    background: #eff6ff;
+}
+
+body.light-mode .finding-item {
+    background: #f8fafc;
+}
+
+body.light-mode .dashboard-preview {
+    background: #ffffff;
+}
+
+
+/* =======================================
+   20. Responsive Project Design
+======================================= */
+
+.projects-grid {
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .case-study-card {
+        padding: 24px;
+    }
+
+    .case-metric-value {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .case-study-card {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .case-study-card .case-title {
+        font-size: 21px;
+    }
+
+    .case-category {
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+
+    .case-description {
+        font-size: 13px;
+    }
+
+    .case-metrics {
+        gap: 8px;
+    }
+
+    .case-metric {
+        padding: 12px;
+    }
+
+    .case-metric-value {
+        font-size: 22px;
+    }
+
+    .case-metric-label {
+        font-size: 10px;
+    }
+
+    .case-gallery {
+        gap: 8px;
+    }
+
+    .dashboard-preview-content {
+        padding: 9px;
+    }
+
+    .dashboard-preview-content h5 {
+        font-size: 11px;
+    }
+
+    .dashboard-preview-content p {
+        font-size: 10px;
+    }
+
+    .finding-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .finding-value {
+        font-size: 17px;
+    }
+
+    .viewer-panel {
+        padding: 12px;
+    }
+
+    .viewer-title {
+        font-size: 14px;
+    }
+
+    .viewer-navigation .btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .case-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .finding-item {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .case-study-card,
+    .case-study-card *,
+    .dashboard-viewer,
+    .dashboard-viewer * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+/* =======================================
+   21. Project Personal Contribution
+======================================= */
+
+.case-contribution {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+@media (max-width: 600px) {
+
+    .case-contribution {
+        font-size: 13px;
+    }
+
+}
