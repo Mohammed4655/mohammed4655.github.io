@@ -1737,3 +1737,15 @@ function openDashboardViewer(gallery, startIndex) {
 
     close.focus();
 }
+
+// Track CV downloads
+document.addEventListener('click', function (event) {
+    const link = event.target.closest('a[href]');
+
+    if (link &&
+        /Mohammed_Alharbi_CV.*\.pdf$/i.test(link.pathname) &&
+        typeof gtag === 'function') {
+
+        gtag('event', 'cv_download');
+    }
+});
