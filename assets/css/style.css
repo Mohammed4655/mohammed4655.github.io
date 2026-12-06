@@ -1461,3 +1461,278 @@ body.light-mode .dashboard-preview {
     }
 
 }
+
+/* ===================================
+   Technical Skills Improvements
+=================================== */
+
+#skills .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#skills .skill-card {
+    padding: 24px;
+    border-radius: 14px;
+    border-top: 2px solid var(--accent);
+    background: var(--surface);
+    transition: border-color 0.25s ease;
+}
+
+#skills .skill-card:hover {
+    transform: none;
+    border-color: var(--accent);
+}
+
+#skills .skill-card h3 {
+    font-size: 17px;
+    font-weight: 650;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+#skills .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#skills .tag {
+    padding: 6px 11px;
+    font-size: 13px;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+    #skills .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    #skills .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #skills .skill-card {
+        padding: 20px;
+    }
+}
+
+
+/* Certifications & Training */
+
+#certifications-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#certifications-container .certification-card {
+    border-radius: 14px;
+    padding: 24px;
+}
+
+#certifications-container .certification-card:first-child {
+    grid-column: 1 / -1;
+    border-top: 2px solid var(--accent);
+}
+
+#certifications-container .certification-card:hover {
+    transform: none;
+}
+
+#certifications-container .certification-card p:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #certifications-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Home Section Improvements */
+
+#home.hero {
+    min-height: auto;
+    padding: 80px 0;
+}
+
+#home h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    margin: 12px 0 20px;
+    letter-spacing: -1.8px;
+}
+
+#home h2 {
+    font-size: clamp(18px, 2vw, 25px);
+    line-height: 1.5;
+}
+
+#home .hero-location {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+#home .hero-description {
+    max-width: 800px;
+    font-size: 17px;
+    line-height: 1.85;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 600px) {
+
+    #home.hero {
+        padding: 50px 0;
+    }
+
+    #home h1 {
+        font-size: 36px;
+    }
+
+    #home .hero-description {
+        font-size: 15px;
+    }
+}
+
+/* Experience & Education Improvements */
+
+#experience-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#experience .career-card {
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+#experience .career-label {
+    display: block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+#experience .career-title {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+#experience .career-organization {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+#experience .career-meta {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+#experience .career-badge,
+#experience .career-honors {
+    display: inline-block;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--accent);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#experience .career-highlights {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding: 20px 0 0 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#experience .career-highlights li {
+    margin-bottom: 9px;
+}
+
+#experience .career-academic {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+#experience .career-gpa {
+    display: block;
+    color: var(--accent);
+    font-size: 36px;
+    font-weight: 750;
+}
+
+@media (max-width: 750px) {
+
+    #experience-container {
+        grid-template-columns: 1fr;
+    }
+
+    #experience .career-card {
+        padding: 20px;
+    }
+
+}
+
+/* Project Accordion */
+
+#projects .case-section > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    cursor: pointer;
+    list-style: none;
+}
+
+#projects .case-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+#projects .case-section > summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+#projects .case-section[open] > summary::after {
+    content: "−";
+}
+
+#projects .case-section:not([open]) > summary {
+    margin-bottom: 0;
+}
+
+#projects .case-section > summary:hover {
+    color: var(--accent);
+}
+
+#projects .case-section > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}

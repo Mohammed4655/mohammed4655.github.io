@@ -1,12 +1,23 @@
-
 [
     {
         "title": "Certified Data Management Professional (CDMP)",
+        "type": "PROFESSIONAL CERTIFICATION",
         "level": "Associate",
         "issuer": "DAMA International",
-        "date": "February 2026",
+        "date": "Feb 2026 – Feb 2029",
         "score": "86%",
         "image": "",
-        "credentialUrl": ""
+        "credentialUrl": "https://certificates.cdmp.info/eb4d3410-f815-4daa-a847-e6f157fc7def#acc.K5M1Vm3C"
+    },
+    {
+        "title": "Intensive English Language Program",
+        "type": "LANGUAGE TRAINING",
+        "issuer": "WALES English Academy, Baguio, Philippines",
+        "date": "Mar 2026 – Jul 2026"
+    },
+    {
+        "title": "Python for Data Science and Machine Learning Bootcamp",
+        "type": "ONLINE COURSE",
+        "issuer": "Udemy"
     }
 ]

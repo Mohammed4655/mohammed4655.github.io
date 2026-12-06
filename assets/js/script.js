@@ -568,62 +568,12 @@ async function loadProfile() {
 
 function renderAbout(profile) {
 
-    const container =
-        document.getElementById("about-content");
+    document.getElementById("hero-title").textContent =
+        profile.title;
 
-    container.replaceChildren();
+    document.getElementById("about-content").textContent =
+        profile.about;
 
-    const about = document.createElement("p");
-
-    about.className = "about-description";
-    about.textContent = profile.about;
-
-    const grid = document.createElement("div");
-
-    grid.className = "about-grid";
-
-    const education = profile.education;
-
-    const items = [
-
-        {
-            value: education.gpa,
-            title: "Academic GPA",
-            description: education.honors
-        },
-
-        {
-            value: "B.Sc.",
-            title: "Data Science",
-            description: education.university
-        }
-    ];
-
-    items.forEach(item => {
-
-        const card = document.createElement("div");
-
-        card.className = "card";
-
-        const value = document.createElement("div");
-
-        value.className = "stat-value";
-        value.textContent = item.value;
-
-        const title = document.createElement("h3");
-
-        title.textContent = item.title;
-
-        const description = document.createElement("p");
-
-        description.textContent = item.description;
-
-        card.append(value, title, description);
-
-        grid.appendChild(card);
-    });
-
-    container.append(about, grid);
 }
 
 
@@ -638,51 +588,75 @@ function renderExperience(profile) {
 
     container.replaceChildren();
 
-    const items = [
+    function createElement(tag, className, text) {
 
-        ...(profile.experience || []),
+        const element = document.createElement(tag);
 
-        {
-            title: profile.education.degree,
-            organization: profile.education.university,
-            date: profile.education.graduationYear,
-            description: profile.education.honors
+        element.className = className;
+
+        if (text !== undefined) {
+            element.textContent = text;
         }
-    ];
 
-    items.forEach(item => {
+        return element;
+    }
 
-        const timeline = document.createElement("article");
+    // Professional Experience
 
-        timeline.className = "timeline-item";
+    profile.experience.forEach(item => {
 
-        const date = document.createElement("span");
+        const card = createElement("article", "career-card");
 
-        date.className = "date";
-        date.textContent = item.date;
-
-        const title = document.createElement("h3");
-
-        title.textContent = item.title;
-
-        const organization = document.createElement("div");
-
-        organization.className = "organization";
-        organization.textContent = item.organization;
-
-        const description = document.createElement("p");
-
-        description.textContent = item.description;
-
-        timeline.append(
-            date,
-            title,
-            organization,
-            description
+        card.append(
+            createElement("span", "career-label", "PROFESSIONAL EXPERIENCE"),
+            createElement("h3", "career-title", item.title),
+            createElement("p", "career-organization", item.organization),
+            createElement("p", "career-meta", item.location),
+            createElement("p", "career-meta", item.date),
+            createElement("span", "career-badge", item.duration)
         );
 
-        container.appendChild(timeline);
+        const list = createElement("ul", "career-highlights");
+
+        (item.highlights || []).forEach(point => {
+
+            list.appendChild(
+                createElement("li", "", point)
+            );
+
+        });
+
+        card.appendChild(list);
+        container.appendChild(card);
+
     });
+
+    // Education
+
+    const education = profile.education;
+
+    const educationCard =
+        createElement("article", "career-card");
+
+    educationCard.append(
+        createElement("span", "career-label", "EDUCATION"),
+        createElement("h3", "career-title", education.degree),
+        createElement("p", "career-organization", education.university),
+        createElement("p", "career-meta", education.graduationYear)
+    );
+
+    const academic =
+        createElement("div", "career-academic");
+
+    academic.append(
+        createElement("p", "career-meta", "Academic GPA"),
+        createElement("strong", "career-gpa", education.gpa),
+        createElement("span", "career-honors", education.honors)
+    );
+
+    educationCard.appendChild(academic);
+    container.appendChild(educationCard);
+
 }
 
 
@@ -936,7 +910,7 @@ async function loadCertifications() {
             label.className = "section-label";
 
             label.textContent =
-                "PROFESSIONAL CERTIFICATION";
+                certification.type || "PROFESSIONAL CERTIFICATION";
 
             const title = document.createElement("h3");
 
@@ -993,7 +967,7 @@ async function loadCertifications() {
 
                 link.href = certification.credentialUrl;
 
-                link.textContent = "View Credential";
+                link.textContent = "Verify Credential ↗";
 
                 link.className = "btn secondary";
                 link.target = "_blank";
@@ -1052,19 +1026,25 @@ function createProjectElement(tag, className, content) {
 function createCaseSection(title) {
 
     const section = createProjectElement(
-        "section",
+        "details",
         "case-section"
     );
 
     const heading = createProjectElement(
-        "h4",
+        "summary",
         "case-section-title",
         title
     );
 
     section.appendChild(heading);
 
+    // Keep project links visible
+    if (title === "Project Resources") {
+        section.open = true;
+    }
+
     return section;
+
 }
 
 

@@ -1,46 +1,64 @@
 [
     {
-        "category": "Data Analytics & BI",
+        "category": "Data Analysis",
+        "skills": [
+            "Exploratory Data Analysis (EDA)",
+            "Data Cleaning",
+            "Data Validation",
+            "Statistical Analysis"
+        ]
+    },
+    {
+        "category": "Business Intelligence",
         "skills": [
             "Power BI",
-            "SQL",
-            "Python",
-            "Excel",
             "DAX",
             "Power Query",
-            "Pandas",
-            "NumPy",
+            "Data Modeling",
+            "KPI Reporting",
             "Data Visualization"
         ]
     },
     {
-        "category": "AI & Machine Learning",
+        "category": "SQL & Data Warehousing",
         "skills": [
-            "Machine Learning",
-            "Deep Learning",
-            "Scikit-learn",
-            "TensorFlow",
-            "XGBoost"
+            "SQL Server",
+            "SSMS",
+            "Joins",
+            "CTEs",
+            "Window Functions",
+            "Views",
+            "Relational Databases"
         ]
     },
     {
-        "category": "Development & Tools",
+        "category": "Programming & Libraries",
         "skills": [
-            "Git",
-            "GitHub",
-            "Streamlit",
-            "FastAPI",
+            "Python",
+            "pandas",
+            "NumPy",
+            "scikit-learn",
+            "PyTorch",
             "Jupyter Notebook"
         ]
     },
     {
-        "category": "Data Management",
+        "category": "Machine Learning & Deep Learning",
         "skills": [
-            "SQL Server",
-            "PostgreSQL",
-            "Data Modeling",
-            "Data Cleaning",
-            "Data Management"
+            "Supervised Learning",
+            "Unsupervised Learning",
+            "XGBoost",
+            "Variational Autoencoder (VAE)",
+            "Anomaly Detection",
+            "Feature Engineering",
+            "Model Training and Evaluation"
+        ]
+    },
+    {
+        "category": "Development Tools",
+        "skills": [
+            "Git",
+            "GitHub"
         ]
     }
 ]
