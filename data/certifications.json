@@ -9,6 +9,15 @@
         "image": "",
         "credentialUrl": "https://certificates.cdmp.info/eb4d3410-f815-4daa-a847-e6f157fc7def#acc.K5M1Vm3C"
     },
+
+{
+    "title": "Standardized Test of English Proficiency (STEP)",
+    "type": "ENGLISH PROFICIENCY TEST",
+    "issuer": "ETEC - Qiyas",
+    "score": "77/100",
+    "credentialUrl": "assets/documents/Mohammed_Alharbi_STEP.pdf"
+},  
+
     {
         "title": "Intensive English Language Program",
         "type": "LANGUAGE TRAINING",

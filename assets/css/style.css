@@ -1736,3 +1736,41 @@ body.light-mode .dashboard-preview {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
+
+/* Compact Certifications Layout */
+
+#certifications-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#certifications-container > .certification-card {
+    grid-column: auto !important;
+    padding: 22px;
+    min-height: 0;
+    height: auto;
+}
+
+#certifications-container .certification-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+#certifications-container .stat-value {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+#certifications-container .certification-card .btn {
+    margin-top: 10px;
+    padding: 10px 18px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    #certifications-container {
+        grid-template-columns: 1fr;
+    }
+}
